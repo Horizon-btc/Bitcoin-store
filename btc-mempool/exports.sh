@@ -14,4 +14,16 @@ if echo "$installed_apps" | grep --quiet 'lightning'; then
   export APP_MEMPOOL_LIGHTNING_NODE_PORT="9735"
   export APP_MEMPOOL_LIGHTNING_NODE_IP="10.21.21.9"
   export APP_MEMPOOL_LIGHTNING_NODE_REST_PORT="8080"
+  export APP_MEMPOOL_LIGHTNING_MACAROON_PATH="/lnd/data/chain/bitcoin/$APP_BITCOIN_NETWORK/readonly.macaroon"
+  export APP_MEMPOOL_LIGHTNING_TLS_CERT_PATH="/lnd/tls.cert"
+  export APP_MEMPOOL_LIGHTNING_PATH="lightning"
+fi
+
+if echo "$installed_apps" | grep --quiet 'kilombino-lightning-xbt'; then
+  export APP_MEMPOOL_LIGHTNING_NODE_PORT="9738"
+  export APP_MEMPOOL_LIGHTNING_NODE_IP="10.21.21.86"
+  export APP_MEMPOOL_LIGHTNING_NODE_REST_PORT="8181"
+  export APP_MEMPOOL_LIGHTNING_MACAROON_PATH="/lnd/data/chain/bitcoin/$APP_BITCOIN_NETWORK/readonly.macaroon"
+  export APP_MEMPOOL_LIGHTNING_TLS_CERT_PATH="/lnd/tls.cert"
+  export APP_MEMPOOL_LIGHTNING_PATH="kilombino-lightning-xbt"
 fi
