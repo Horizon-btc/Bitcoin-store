@@ -34,7 +34,7 @@ services:
     command: "./wait-for-it.sh mariadb:3306 --timeout=720 --strict -- ./start.sh"
     volumes:
       - ${APP_DATA_DIR}/data:/backend/cache
-      - ${UMBREL_ROOT}/app-data/lightning/data/lnd:/lnd:ro
+      - ${UMBREL_ROOT}/app-data/$APP_MEMPOOL_LIGHTNING_PATH/data/lnd:/lnd:ro
     environment:
       CORE_RPC_HOST: $APP_BITCOIN_NODE_IP
       CORE_RPC_PORT: $APP_BITCOIN_RPC_PORT
