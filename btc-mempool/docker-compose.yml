@@ -7,7 +7,7 @@ services:
       APP_PORT: $APP_MEMPOOL_PORT
       PROXY_AUTH_ADD: "false"
   web:
-    image: ghcr.io/horizon-btc/mempoolfrontend:v3.4-beta9@ssha256:a2698a14a3b69465fa2689f7f73f05f967ad977ff0e197f4fed780e28170559d
+    image: ghcr.io/horizon-btc/mempoolfrontend:v3.4-beta9@sha256:a2698a14a3b69465fa2689f7f73f05f967ad977ff0e197f4fed780e28170559d
     user: "1000:1000"
     init: true
     restart: on-failure
