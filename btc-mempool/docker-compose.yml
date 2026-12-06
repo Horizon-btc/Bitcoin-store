@@ -7,7 +7,7 @@ services:
       APP_PORT: $APP_MEMPOOL_PORT
       PROXY_AUTH_ADD: "false"
   web:
-    image: ghcr.io/horizon-btc/mempoolfrontend:v3.4-beta8@sha256:2d87e793fa4d7d33462c2cd3da0873a45982d43f9b984c87ef225b9ae451207f
+    image: ghcr.io/horizon-btc/mempoolfrontend:v3.4-beta9@ssha256:a2698a14a3b69465fa2689f7f73f05f967ad977ff0e197f4fed780e28170559d
     user: "1000:1000"
     init: true
     restart: on-failure
@@ -26,7 +26,7 @@ services:
       default:
         ipv4_address: $APP_MEMPOOL_IP
   api:
-    image: ghcr.io/horizon-btc/mempoolbackend:v3.4-beta8@sha256:70a60b1f5cdb1ec664709ce49131b1fec971e94276a6ba8928f4951ecd75cf82
+    image: ghcr.io/horizon-btc/mempoolbackend:v3.4-beta9@sha256:9b95747f6c3ecfcd83bfbf81e1d8c0b69421028ded2decef308c57d52895ef91
     user: "1000:1000"
     init: true
     restart: on-failure
