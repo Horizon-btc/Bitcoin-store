@@ -7,7 +7,7 @@ services:
       APP_PORT: 3000
 
   app:
-    image: ghcr.io/plumb-node/umbrel-plumb:v29.5.1.knots20260508.plumb17@sha256:9f0b53c7708cc2ca85e352d748d94da3fea7656d1ac9477f9c7c29b5286553ee
+    image: ghcr.io/plumb-node/umbrel-plumb:v29.5.1.knots20260508.plumb18@sha256:27287f4bc40bd55393eb852a1edaf3739a52489ec309b43b69d20218d10ccd92
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 15m30s
