@@ -6,7 +6,7 @@ storage:
   dataRoot: data
 category: bitcoin
 name: Plumb
-version: "29.5.1.knots20260508.plumb17"
+version: "29.5.1.knots20260508.plumb18"
 tagline: Bitcoin Knots with every reviewed spam filter on by default
 description: >-
   Plumb is Bitcoin Knots plus the spam filters its maintainers have reviewed,
@@ -57,18 +57,21 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Plumb v29.5.1.knots20260508.plumb17, from the signed release tarball. It
+  Plumb v29.5.1.knots20260508.plumb18, from the signed release tarball. It
   is built on Bitcoin Knots 29.5.1 and carries its consensus rules. It
-  refuses the transactions that fund BPUB files as they are made today,
-  which Plumb 16 and Knots 29.5.1 relay; installs of an earlier Plumb should
-  update. The Reject fake output hashes and keys switch controls that. Plumb
-  17 also adds a sixth filter, -rejectunprovenkeys, whose switch on the
-  Policy tab is Reject unproven keys, on by default.
+  narrows -rejectfakeoutputs, whose switch on the Policy tab is Reject fake
+  output hashes and keys, in two places: a transaction laid out as a
+  Lightning commitment gets only two of its checks, and the checks for one
+  byte value eight times in a hash or key, or a run of six identical bytes,
+  now judge only outputs of 1,000 sat or less. A Lightning node has to get
+  its commitment mined before its HTLCs time out, whatever its channel
+  holds, and a channel can hold hundreds of small HTLCs. Operators behind a
+  Lightning node should upgrade.
 
 
-  A plumb16 or plumb15 install moves to it on update with the new switch on
-  and every other setting kept, and a Plumb Version pinned to either moves
-  to Always use the latest version.
+  A plumb17 or plumb16 install moves to it on update and keeps every
+  setting; a plumb16 install also gets the Reject unproven keys switch, on.
+  A Plumb Version pinned to either moves to Always use the latest version.
 widgets:
   - id: "stats"
     type: "four-stats"
