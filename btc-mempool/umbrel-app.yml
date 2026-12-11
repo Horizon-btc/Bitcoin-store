@@ -2,7 +2,7 @@ manifestVersion: 1
 id: btc-mempool
 category: bitcoin
 name: mempool
-version: "3.4-beta9"
+version: "3.4-beta10"
 tagline: Explorer
 icon: https://raw.githubusercontent.com/Retropex/Bitcoin-store/refs/heads/master/icon/mempooldotguide.png
 description: >-
@@ -18,7 +18,7 @@ description: >-
   
   - Custom OCEAN/knots stats
 releaseNotes: >-
-  Use xbt.live for fiat price.
+  Mempool can now show miners of the network in a sunburst.
 developer: Mempool Space K.K.
 website: https://mempool.guide
 implements:
