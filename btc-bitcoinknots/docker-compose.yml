@@ -7,7 +7,7 @@ services:
       APP_PORT: 3000
   
   app:
-    image: ghcr.io/horizon-btc/umbrel-bitcoin-knots:1.2.23@sha256:ebbe68b8aaa4a6ba297ca5d370ae9637b465541994e402a53f6bd47f6cd879da
+    image: ghcr.io/horizon-btc/umbrel-bitcoin-knots:1.6.1@sha256:f7679a32096972a10ff754e49ecfc1ffd260ffe825037869a7fc8349d104cef6
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 15m30s
