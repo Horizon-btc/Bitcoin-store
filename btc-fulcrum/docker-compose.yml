@@ -43,11 +43,21 @@ services:
       PEERING: "false"
       ANNOUNCE: "false"
       DATA_DIR: /data
-    # Exec Fulcrum as PID1 so it receives SIGTERM directly; FIFO+tee mirrors output to docker logs and /logs/fulcrum.log
+      # Keep client IPs, addresses and txids out of the log (Fulcrum's default logs them)
+      ANON_LOGS: "true"
+      # Tor and other apps reach Fulcrum from the app network; don't let them share one per-IP limit
+      SUBNETS_TO_EXCLUDE_FROM_PER_IP_LIMITS: "127.0.0.1/32, ::1/128, 10.21.0.0/16"
+    # Exec Fulcrum as PID1 so it receives SIGTERM directly; the FIFO reader mirrors output to docker logs and
+    # /logs/fulcrum.log, which it rotates at 20 MB (one old file kept) so the log can't grow without bound.
     # rm -f makes FIFO creation idempotent across restarts/crash loops
     command: >
       sh -c 'rm -f /tmp/fulcrum.pipe; mkfifo /tmp/fulcrum.pipe;
-      tee -a /logs/fulcrum.log < /tmp/fulcrum.pipe &
+      (n=0; while IFS= read -r l; do
+        printf "%s\n" "$$l"; printf "%s\n" "$$l" >> /logs/fulcrum.log;
+        n=$$((n+1)); if [ "$$n" -ge 500 ]; then n=0;
+          if [ "$$(stat -c %s /logs/fulcrum.log 2>/dev/null || echo 0)" -gt 20000000 ]; then
+            mv -f /logs/fulcrum.log /logs/fulcrum.log.1; fi; fi;
+      done) < /tmp/fulcrum.pipe &
       exec Fulcrum -D /data _ENV_ > /tmp/fulcrum.pipe 2>&1'
     volumes:
       - "${APP_DATA_DIR}/data/fulcrum:/data"
