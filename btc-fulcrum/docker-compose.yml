@@ -43,8 +43,6 @@ services:
       PEERING: "false"
       ANNOUNCE: "false"
       DATA_DIR: /data
-      # Keep client IPs, addresses and txids out of the log (Fulcrum's default logs them)
-      ANON_LOGS: "true"
       # Tor and other apps reach Fulcrum from the app network; don't let them share one per-IP limit
       SUBNETS_TO_EXCLUDE_FROM_PER_IP_LIMITS: "127.0.0.1/32, ::1/128, 10.21.0.0/16"
     # Exec Fulcrum as PID1 so it receives SIGTERM directly; the FIFO reader mirrors output to docker logs and

@@ -31,8 +31,7 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Logs are anonymous: client IP addresses, Bitcoin addresses and transaction IDs no longer go
-  into Fulcrum's log, and the log file is rotated at 20 MB instead of growing for ever. Tor and
+  The log file is rotated at 20 MB instead of growing for ever. Tor and
   other apps on your Umbrel reach Fulcrum from the app network, so they no longer share a single
   per-IP connection limit of 12.
 backupIgnore:
