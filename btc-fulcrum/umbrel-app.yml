@@ -4,7 +4,7 @@ implements:
   - electrs
 category: bitcoin
 name: Fulcrum
-version: "2.1.4-patch.1"
+version: "2.1.4-patch.2"
 tagline: A fast and nimble Electrum Server
 icon: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/refs/heads/master/fulcrum/icon.svg
 description: >-
@@ -31,6 +31,8 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Initial release of the Fulcrum app for Umbrel.
+  The log file is rotated at 20 MB instead of growing for ever. Tor and
+  other apps on your Umbrel reach Fulcrum from the app network, so they no longer share a single
+  per-IP connection limit of 12.
 backupIgnore:
   - data/fulcrum/fulc2_db
